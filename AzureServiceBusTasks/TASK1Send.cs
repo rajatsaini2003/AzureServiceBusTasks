@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Azure.Identity;
+using Azure.Messaging.ServiceBus;
+using Microsoft.Extensions.Configuration;
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
-using Azure.Identity;
-using Azure.Messaging.ServiceBus;
 
 
 namespace AzureServiceBusTasks
@@ -13,8 +14,16 @@ namespace AzureServiceBusTasks
     {
         public static async Task Run()
         {
-            string fullyQualifiedNamespace = "task-20.servicebus.windows.net";
-            string queueName = "first";
+            var config = new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json", optional: false)
+                .Build();
+
+            string fullyQualifiedNamespace =
+                config["ServiceBus:FullyQualifiedNamespace"]!;
+
+            string queueName =
+                config["ServiceBus:QueueName"]!;
             try
             {
                 Console.WriteLine("sending Messages");

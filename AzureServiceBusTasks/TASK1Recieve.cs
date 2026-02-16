@@ -5,18 +5,28 @@ using System.Text;
 using System.Threading.Tasks;
 using Azure.Identity;
 using Azure.Messaging.ServiceBus;
+using Microsoft.Extensions.Configuration;
 
 
 namespace AzureServiceBusTasks
 {
     class TASK1Recieve
     {
+
         public static async Task Run()
         {
-            string fullyQualifiedNamespace = "task-20.servicebus.windows.net";
-            string queueName = "first";
             try
             {
+                var config = new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json", optional: false)
+                .Build();
+
+                string fullyQualifiedNamespace =
+                    config["ServiceBus:FullyQualifiedNamespace"]!;
+
+                string queueName =
+                    config["ServiceBus:QueueName"]!;
                 Console.WriteLine("Recieving Messages");
                 // since ServiceBusClient implements IAsyncDisposable we create it with "await using"
                 await using ServiceBusClient client = new(fullyQualifiedNamespace, new DefaultAzureCredential());
@@ -61,8 +71,7 @@ namespace AzureServiceBusTasks
                         break;
                     }
                     Console.WriteLine(
-                    $"Message {i} received from session {receivedMessage.SessionId}: " +
-                    $"{receivedMessage.Body.ToString()}");
+                    $"Message {i} received from session {receivedMessage.SessionId}: {receivedMessage.Body.ToString()}");
 
                     await receiver2.CompleteMessageAsync(receivedMessage);
                 }

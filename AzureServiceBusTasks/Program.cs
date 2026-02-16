@@ -6,8 +6,10 @@ namespace AzureServiceBusTasks
     {
         static async Task Main(string[] args)
         {
-           // await TASK1Send.Run();
-            await TASK1Recieve.Run();
+            // await TASK1Send.Run();
+            //await TASK1Recieve.Run();
+            //await Task2.Send();
+            //await Task2.Recieve();
         }
     }
 
