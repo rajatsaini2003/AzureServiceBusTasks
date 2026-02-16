@@ -1,0 +1,14 @@
+﻿using System;
+
+namespace AzureServiceBusTasks
+{
+    class Program
+    {
+        static async Task Main(string[] args)
+        {
+           // await TASK1Send.Run();
+            await TASK1Recieve.Run();
+        }
+    }
+
+}
