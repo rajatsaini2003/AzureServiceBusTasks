@@ -77,18 +77,16 @@ namespace AzureServiceBusTasks
                 await using ServiceBusClient client = new(fullyQualifiedNamespace, new DefaultAzureCredential());
                 Console.WriteLine("Connected to Azure Service bus using managed Identity");
 
-
                 ServiceBusReceiver receiver  = client.CreateReceiver(topicName, subscriptionName);
                 ServiceBusReceivedMessage receivedMessage;
                 do
                 {
                     receivedMessage = await receiver.ReceiveMessageAsync();
+                    if (receivedMessage == null) break;
                     Console.WriteLine($"Message recieved from topic {topicName} and subscription {subscriptionName} {receivedMessage.MessageId}: {receivedMessage.Body.ToString()}");
                     await receiver.CompleteMessageAsync(receivedMessage);
                 } while(receivedMessage != null);
                 Console.WriteLine("No more messages in this session.");
-   
-
             }
             catch (Exception ex)
             {
