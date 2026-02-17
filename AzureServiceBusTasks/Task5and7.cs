@@ -7,7 +7,7 @@ using System.Text;
 
 namespace AzureServiceBusTasks
 {
-    class Task5
+    class Task5and7
     {
         public static async Task Send()
         {
@@ -101,10 +101,9 @@ namespace AzureServiceBusTasks
                     Console.WriteLine($"Processing Deferred Messages");
                     foreach (long sequenceNumber in deferredSequenceNumbers)
                     {
-                        ServiceBusReceivedMessage deferredMessage = await receiver.ReceiveDeferredMessageAsync(sequenceNumber);
+                        ServiceBusReceivedMessage deferredMessage = await receiver.ReceiveDeferredMessageAsync(sequenceNumber); 
                         Console.WriteLine($"Processing message with Sequence Number: {deferredMessage.SequenceNumber}");
                         await receiver.CompleteMessageAsync(deferredMessage);
-
                     }
                 }
             } catch (Exception ex)

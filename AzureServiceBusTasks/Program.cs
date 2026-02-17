@@ -14,8 +14,9 @@ namespace AzureServiceBusTasks
             //await Task3.Send();
             //await Task3.Recieve();
             //await Task4.Peek();
-            //await Task5.Send();
-            //await Task5.Defer();
+            //await Task5and7.Send();
+            //await Task5and7.Defer();
+            await Task6.Run();
         }
     }
 
