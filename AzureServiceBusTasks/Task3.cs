@@ -3,7 +3,6 @@ using Azure.Messaging.ServiceBus;
 using Azure.Messaging.ServiceBus.Administration;
 using Microsoft.Extensions.Configuration;
 using System;
-using System.Collections.Generic;
 using System.Text;
 
 namespace AzureServiceBusTasks
